@@ -2,6 +2,519 @@
 Context:
 
 
+[TAG 3.2.0
+·𐑑𐑴𐑕𐑑𐑩𐑤 <toastal@posteo.net>**20261130065514
+ Ignore-this: 522e397a55b000931d03f6aaa110bcb85eca0915803226ca899dc08b8b2dfafadf66e1ceddd1e122
+ 
+ • Schema upgrade: 2.0.0 → 2.0.1
+ • BREAKING: rename $NIXTAMAL_DIRECTORY/vendored_patches →
+   $NIXTAMAL_DIRECTORY/vendored_patch (upgrade covers moving)
+ • BUG: unsettled VCS state/revision/check-in values on melding manifest
+   × lockfile
+ • Better error messaging about unset Nix path for fetching patches
+   (spawned from chat with aleksih)
+ • New --manifest & --lockfile flags (with $NIXTAMAL_MANIFEST &
+   $NIXTAMAL_LOCKFILE) place the manifest & lockfile outside the working
+   directory; relative paths resolve against the working directory &
+   default.nix will bake in the lockfile’s location as a Nix path literal
+   (which is pure-eval-compatible) (requested by eureka-cpu)
+ • Fix manifest documentation with stale design (found by Ameer Taweel)
+] 
+
+[add funding.json
+·𐑑𐑴𐑕𐑑𐑩𐑤 <toastal@posteo.net>**20261130065436
+ Ignore-this: b863e9c73da37f719f9200854524c8c94861f1fc5611074a2f14c83b2cac9157637efa727366fabc
+] 
+
+[tweak CHANGELOG for 3.2.0
+·𐑑𐑴𐑕𐑑𐑩𐑤 <toastal@posteo.net>**20261130064838
+ Ignore-this: 16600ca1a197fa0a4026f2577da026710832246c6d90371b6e9a619a7391a63019f521edd8045f28
+] 
+
+[add aleksih
+·𐑑𐑴𐑕𐑑𐑩𐑤 <toastal@posteo.net>**20261130064401
+ Ignore-this: cdfc4c0f12f750d14339c34832621f16e6f86ad56984a5f88385cbea4ab7ace5387466357423e715
+] 
+
+[nixtamal upgrade + refresh
+·𐑑𐑴𐑕𐑑𐑩𐑤 <toastal@posteo.net>**20261130051413
+ Ignore-this: dbbd2723bf207146d5d27cd30d288adf8744febf7c1bba2bdeb287db4aac214e40b38cd070b63499
+] 
+
+[add funding-manifest-urls
+·𐑑𐑴𐑕𐑑𐑩𐑤 <toastal@posteo.net>**20261129170548
+ Ignore-this: 9937c22c2a4c9eaba34b0b4b8508ed017a42ad341bbe646f269268ddd518ec00d4e20e5270bbb098
+] 
+
+[add eureka-cpu + comment stating bug-finders includes asking for features
+·𐑑𐑴𐑕𐑑𐑩𐑤 <toastal@posteo.net>**20261129091812
+ Ignore-this: 9f80266602dd97067ed192c9d7aec72ad59511e77ff1d3f7f10e76a75b5657aa4a12c6582242e451
+] 
+
+[add Ameer Taweel as a bug finder
+·𐑑𐑴𐑕𐑑𐑩𐑤 <toastal@posteo.net>**20261129091109
+ Ignore-this: 83a18f60e8ccf65740aca22f4016e820d6de221aa672e689ce75979c2e13cd95bed361c2beca088b
+] 
+
+[new peer look
+·𐑑𐑴𐑕𐑑𐑩𐑤 <toastal@posteo.net>**20261129022008
+ Ignore-this: 5989466e984595e69f1d5802970376df6d93383267f907c4f7252afa64f5b5af44e3877b5a421f20
+] 
+
+[fix manifest docs
+·𐑑𐑴𐑕𐑑𐑩𐑤 <toastal@posteo.net>**20261128181412
+ Ignore-this: bd5b62902fafa1dd96ba414ed7104268689aabc9e5978f128f08a3caae0d76a7c7554d4157b3a4d
+] 
+
+[blueprint: quote the $out
+·𐑑𐑴𐑕𐑑𐑩𐑤 <toastal@posteo.net>**20261128171148
+ Ignore-this: 3e88e4fd7c26b8962b1a70ecbf7af918437b41f121efcb26a2ccb6de71e422cc82681553d8514064
+] 
+
+[nixtamal upgrade
+·𐑑𐑴𐑕𐑑𐑩𐑤 <toastal@posteo.net>**20261128171131
+ Ignore-this: 9acac0dc1a021b89af9dcf3033747a53c10639bbc5561d88c9c36c480f89838add2752d005109b7c
+] 
+
+[util refactor with Nix modules for common helpers
+·𐑑𐑴𐑕𐑑𐑩𐑤 <toastal@posteo.net>**20261128100652
+ Ignore-this: dc32923f4ecf4399fb9fc469b8442c6f1134f4d41072a50a38fb4370f8df9dc0f9fffd8af57c4a28
+] 
+
+[spit out a full Nix path literal for the lockfile
+·𐑑𐑴𐑕𐑑𐑩𐑤 <toastal@posteo.net>**20261128095327
+ Ignore-this: 3ea0fff4da4b35d21499fff3392980217b1a0ef74fbff8ca64148bb9631c47f4ff1938e8a508f464
+] 
+
+[schema version: 2.0.0 → 2.0.1
+·𐑑𐑴𐑕𐑑𐑩𐑤 <toastal@posteo.net>**20261128084501
+ Ignore-this: 4561d6f0c173cc18a1682fe8e3dd838324a6dc7246debd49d2c91a47fd55560a11debbeb1da862e
+] 
+
+[settle / meld VCS latest using {{fresh_value}}
+·𐑑𐑴𐑕𐑑𐑩𐑤 <toastal@posteo.net>**20261127192543
+ Ignore-this: 39ffbd4de7b8735f97f8e8dbc528951ef3e16b1ac8b24f0f939c33b980a12c9f210ac6e6b7c07a70
+] 
+
+[add colon to vim command
+·𐑑𐑴𐑕𐑑𐑩𐑤 <toastal@posteo.net>**20261126172111
+ Ignore-this: ff8bdfaf3f403b81d663ab003316ac5750dcf623a80401099936c1eff54e9913c65d492590176f7b
+] 
+
+[fix typography
+·𐑑𐑴𐑕𐑑𐑩𐑤 <toastal@posteo.net>**20261124092927
+ Ignore-this: f445c54691a214c862b3b29ee4aabb8bd00f1df263a39e7270b9bf8bf4da09a2ef74a7902c53f8fe
+] 
+
+[manifest + lockfile locations changable (outside working dir too)
+·𐑑𐑴𐑕𐑑𐑩𐑤 <toastal@posteo.net>**20261124092415
+ Ignore-this: dacbf0288e885604e74603d0777a036fd3886794877468218f7054388ef707160c25c474d0c58eeb
+] 
+
+[dir rename: vendored_patches → vendored_patch
+·𐑑𐑴𐑕𐑑𐑩𐑤 <toastal@posteo.net>**20261124063322
+ Ignore-this: af364872d08d64bbe2a71774161c1c44c5b39427ec45e2444d3faa39da0e0ffed7e1d0e6de03796e
+] 
+
+[version: 3.1.0 → 3.2.0
+·𐑑𐑴𐑕𐑑𐑩𐑤 <toastal@posteo.net>**20261124063102
+ Ignore-this: 99c4fcd1d7ba8439d71b15c409a1a981b8dce341ab6a62213ed2ebed903fd8e9441baab54bb9052d
+] 
+
+[check/catch/error when NIX_PATH is unset
+·𐑑𐑴𐑕𐑑𐑩𐑤 <toastal@posteo.net>**20261124054905
+ Ignore-this: b73614b6c4ef643cf538ee5c4a9953fdd483f5501fb4e7bf1597fecd9e18c08664810f8226445bb2
+] 
+
+[nixtamal refresh
+·𐑑𐑴𐑕𐑑𐑩𐑤 <toastal@posteo.net>**20261123174910
+ Ignore-this: 736e9b305d7a1b9edd17aae28a3071b396d2d212eaa1b7d34eb8958cd93b260a217a96e60f42459
+] 
+
+[TAG 3.1.0
+·𐑑𐑴𐑕𐑑𐑩𐑤 <toastal@posteo.net>**20261112121432
+ Ignore-this: ea0a47eb979f2e7cfbbde8cb1e928d92aa1988b77a7a6f6027edf179f35b0037eae0b3ed5cc0bb86
+ 
+ • Lock loader more robustly checks for Nixpkgs for bootstraping; now
+   falls back (with warning) to <nixpkgs> if it can to at least provide
+   a working experience
+ • Better error when the manifest is missing: the directory Nixtamal
+   looked in is now named in the error, & when a manifest sits in the
+   mainstream nix/tamal folder under the passed --directory, the error
+   helpfully suggests that path
+ • nixtamal upgrade no longer crashes when the manifest is missing & no
+   longer wrongly utters manifest parse errors as a missing manifest
+ • Minor prefetching spinner tweak
+] 
+
+[version: 3.0.0 → 3.1.0
+·𐑑𐑴𐑕𐑑𐑩𐑤 <toastal@posteo.net>**20261112121404
+ Ignore-this: 254eafb5c0d314413017c3aadc46039e7eab9a03217de9a350e586578089498bc6c8ac75a3985f1c
+] 
+
+[tweaks to CHANGELOG for 3.1.0
+·𐑑𐑴𐑕𐑑𐑩𐑤 <toastal@posteo.net>**20261112121326
+ Ignore-this: c629667f2d9a359055bf25b7dd42dd9dfcdc18f2b221a23ba023b96c960b79c339a0cd784fa3eb5a
+] 
+
+[prefetch spinners less complicated
+·𐑑𐑴𐑕𐑑𐑩𐑤 <toastal@posteo.net>**20261112120651
+ Ignore-this: c1aa86c2bf43a1d6332770344472dd4fb56771e88ecfc3b2184385d58bc29c5bcd6110a0c971ca4b
+] 
+
+[nixtamal refresh
+·𐑑𐑴𐑕𐑑𐑩𐑤 <toastal@posteo.net>**20261112120646
+ Ignore-this: ccf05fbe5f95b541fd21f91e850ad32ab55affe4fa7e2c1cc0b8363b0ebe71c50298eba64f95335b
+] 
+
+[improve manifest not found/set up messaging
+·𐑑𐑴𐑕𐑑𐑩𐑤 <toastal@posteo.net>**20261112035704
+ Ignore-this: d4a55a132bea37103c08ddb419a8a331e55f84bf405b3edce0d2ba511d747dbe23e7bf0338b1e788
+ 
+ search for nix/tamal directories
+] 
+
+[lock loader: more robust about fallbacks errors
+·𐑑𐑴𐑕𐑑𐑩𐑤 <toastal@posteo.net>**20261111075232
+ Ignore-this: db9d90e21339103e168dac1afd89276e0c8878701b3e1eb461f5170c020b62ecdabab6dc617ad699
+ 
+ Includes a fallback to <nixpkgs> just to see something working
+] 
+
+[TAG 3.0.0
+·𐑑𐑴𐑕𐑑𐑩𐑤 <toastal@posteo.net>**20261108140356
+ Ignore-this: bd89a243b604a3dfdc1eb1a7902ed7340e38f87970322986779ff2dad37e31a24befedbe48ff850e
+ 
+ • Schema upgrade: 1.5.0 → 2.0.0
+ • BREAKING: fresh-cmd can no longer contain template nodes since it’s
+   supposed be clear to the user on both ends what commands will be run;
+   no examples were showing it either
+ • Instead of separate template vs. literal knots/nodes in the for the
+   manifest, allow most things to refer to most other things (excluding
+   {{fresh-cmd}}) thru a fix point (so now one can have `tag
+   "{{fresh_value}}"`)
+ • Reference values (branch, tag, ref, context, channel, state, change,
+   check-in), hash.expected, archive.extension, & input/patch store_name
+   now accept templates; unknown names error, known-but-absent names
+   render empty, & cycles are reported
+ • TUI changes
+   ‣ Ability to build without TUI support — useful in CI for instance,
+     but more specifically…
+   ‣ Old TUI view removed
+   ‣ console <https://github.com/samoht/ocaml-console> now used to build
+     the kind of UX we actually wanted (recently made with the same
+     criticism/desires we had about the state in OCaml)
+   ‣ Richer, less buggy TUI experience than the manual ANSI experience
+   ‣ Effectively this means TUI requires ≥ 64-bit systems, else no TUI &
+     user gets logs-only experience (same as --no-tui)
+ • Fixups to how backup files + upgrades are handled; no more left-behind
+   .bak files & better verification error report
+ • nixtamal tweak allows skipping upgrade with a warning
+ • lock, list-stale, & refresh now error when the manifest has no inputs
+   or patches, suggesting `nixtamal tweak`; the lock loader also guards
+   against zero input kinds instead of emitting an orphan `else`
+   (reported by youthlic)
+ • Add --auto-upgrade flag (& NIXTAMAL_AUTO_UPGRADE) to commands that
+   would prior prompt for upgrades if the version wasn’t up-to-date. Use
+   this at your own YOLO risk :P (thanks to Jacek Galowicz for the rubber
+   duck inspiration).
+ • Add `env.DUNE_CACHE = "disabled"` to Nix package (thanks MMongelli99)
+ • Various experimental garbage collection bugfixes
+] 
+
+[tweak CHANGELOG for 3.0.0
+·𐑑𐑴𐑕𐑑𐑩𐑤 <toastal@posteo.net>**20261108135728
+ Ignore-this: fdbbed867eb8bcd5f35a27cf5c13f3848778846da9b9ffc0217387ca6200763ef675b4ed95e59457
+] 
+
+[add MMongelli99
+·𐑑𐑴𐑕𐑑𐑩𐑤 <toastal@posteo.net>**20261108120656
+ Ignore-this: 38fbfdf25a4f06aad71590733731b5e8ded8bf143816d8e6efa130300e0c035e516f95fd85222a89
+] 
+
+[env.DUNE_CACHE = "disabled"
+·𐑑𐑴𐑕𐑑𐑩𐑤 <toastal@posteo.net>**20261108120333
+ Ignore-this: 5b89feee9f338f87f9a6b6ba99dfa1ad0edccd4e0898453ad9962778156f0be1b96bb1fef43f5d23
+] 
+
+[more spinner types
+·𐑑𐑴𐑕𐑑𐑩𐑤 <toastal@posteo.net>**20261108115945
+ Ignore-this: 56819875925c5baffa763ae8e36138e372496d4f147b5cb1b3281582e29854218bc439c48a4d51da
+] 
+
+[micro spinner
+·𐑑𐑴𐑕𐑑𐑩𐑤 <toastal@posteo.net>**20261108085628
+ Ignore-this: 2c221ed168bd645867d9aea47928342d1dc2c42d00e8e518481a5cb3a7462bda28e2edd3b90d7bf0
+] 
+
+[TUI more sizes
+·𐑑𐑴𐑕𐑑𐑩𐑤 <toastal@posteo.net>**20261108050636
+ Ignore-this: b3a6b98787b6acc4c44e6472ee018e1d2cc2e35eff840ed00d9b7598eac07f60334d8ca4a34663a8
+] 
+
+[drop kind on smaller terminals
+·𐑑𐑴𐑕𐑑𐑩𐑤 <toastal@posteo.net>**20261108050636
+ Ignore-this: 2d993ff9843c1ea7b8ba3ae6d5335d8d67cff2b1e085ceee5ee3a561f59cc5518c3aa2708c221c4d
+] 
+
+[console-based TUI
+·𐑑𐑴𐑕𐑑𐑩𐑤 <toastal@posteo.net>**20261108050633
+ Ignore-this: a46529a3a8c8a42669bbb63af16dc966af4a394b87dcb1323874a5f6f38460eda00272005f576a35
+] 
+
+[no-tui package
+·𐑑𐑴𐑕𐑑𐑩𐑤 <toastal@posteo.net>**20261107162238
+ Ignore-this: 3d492b6719c906c58570e19b5fc3e5982a6243dc4e1c91af149369743f60a0c647cfb616703fee41
+] 
+
+[nixtamal refresh
+·𐑑𐑴𐑕𐑑𐑩𐑤 <toastal@posteo.net>**20261107133547
+ Ignore-this: 5c6fc78d192a1fa7134642601ba9fe2b155b99ad2f83fb57f34ca1266139200f0b0fb1b58ec9d94b
+] 
+
+[comment out now-unused UTF8 stuff
+·𐑑𐑴𐑕𐑑𐑩𐑤 <toastal@posteo.net>**20261107133309
+ Ignore-this: 486d89d76232f3e58c7451d238e13bf0e1098741bfb834aaa8c1852cfd6ccfba90014c55cdec3229
+] 
+
+[gate TUI behind console existence too
+·𐑑𐑴𐑕𐑑𐑩𐑤 <toastal@posteo.net>**20261107131953
+ Ignore-this: 8bb758552929aceed1cb8cf252aedb3a655a9f38f285924d8ef3fe05a8f034dbcb47e4a548a8a14a
+] 
+
+[gate TUI access to console support (≥64-bit)
+·𐑑𐑴𐑕𐑑𐑩𐑤 <toastal@posteo.net>**20261107080644
+ Ignore-this: 6e68eec810d3115f3bfd2a773e2d5580802ee2be9f0467a0ed80ee8679d5f470fa3e63ea386362c8
+] 
+
+[proper error case handling
+·𐑑𐑴𐑕𐑑𐑩𐑤 <toastal@posteo.net>**20261107062641
+ Ignore-this: 8f7d03c247db3b01f33b26542e1db7f41989eda659a918a69b477c1d17fa4f8189fd6b1a34dfc55e
+] 
+
+[include console + ocaml scope jsont override
+·𐑑𐑴𐑕𐑑𐑩𐑤 <toastal@posteo.net>**20261107034515
+ Ignore-this: 346d71ae123bea61a34077a1306b7ad6938e1ec69fac9555130bb5eb780694e7c8d8bbdcad6436b4
+] 
+
+[add the ≥ 64-flag for withTUI
+·𐑑𐑴𐑕𐑑𐑩𐑤 <toastal@posteo.net>**20261107034515
+ Ignore-this: d5e1df5f23b670de346d0a6b3c8cdbc6a7e4f5eaa7c5a68b38323b37f9d548084295bdcdd699b1c
+ 
+ will be used later
+] 
+
+[more attributes
+·𐑑𐑴𐑕𐑑𐑩𐑤 <toastal@posteo.net>**20261107034515
+ Ignore-this: 2ffd0b418739d1c448b0bd1f8547dac8308f083f324d5422b6aa38f234ac3ccdadd20d467d26d731
+] 
+
+[nixtamal refresh
+·𐑑𐑴𐑕𐑑𐑩𐑤 <toastal@posteo.net>**20261107034511
+ Ignore-this: 5362174044414b4a63e6c3ba38fccdb355e8d68a3fb22d6268a1fe8784d18d80ea5dc0562b43597f
+] 
+
+[attempt to rereckon moved silos
+·𐑑𐑴𐑕𐑑𐑩𐑤 <toastal@posteo.net>**20261104182502
+ Ignore-this: 50e2a6e4b17c62f306c8aa0bfc3e6bc632c42e253c430555bd455e2ab4c781d193de24af8e5278b2
+] 
+
+[add youthlic
+·𐑑𐑴𐑕𐑑𐑩𐑤 <toastal@posteo.net>**20261104125238
+ Ignore-this: 778339db925e7d87c7ab621e6c02bebdc2c235af859202599bef7f5c7ff5c3fed6537a122a0f3679
+] 
+
+[replace how gc roots are created with an atomic swap
+·𐑑𐑴𐑕𐑑𐑩𐑤 <toastal@posteo.net>**20261104124820
+ Ignore-this: a430f5a3f77c67f6cddbb56e7e4d2839d2607a2c5fdc2d1d9b562be2e9546e6e110f57024ce44b3
+] 
+
+[validate silo name
+·𐑑𐑴𐑕𐑑𐑩𐑤 <toastal@posteo.net>**20261104124732
+ Ignore-this: 63b24451c3749815e1e53797736e1226552a563724bb7303e4717f08bab4c819d661c94c8cc7f69b
+] 
+
+[add silo error type
+·𐑑𐑴𐑕𐑑𐑩𐑤 <toastal@posteo.net>**20261104124105
+ Ignore-this: 7eefbff4b9dc2dd86da8fabc686feba96c356753c1adbf5ac2bf03183fb72f900e190efdc44c4090
+] 
+
+[validate that the gc gen integer is positive
+·𐑑𐑴𐑕𐑑𐑩𐑤 <toastal@posteo.net>**20261104123948
+ Ignore-this: ed1fc82a793c61067f4ffda9c59c738b1271f69d64e5827eeedddda7842379c474bfeee5cf763792
+ 
+ 0 or natural
+] 
+
+[pure GC cuttoff
+·𐑑𐑴𐑕𐑑𐑩𐑤 <toastal@posteo.net>**20261104123109
+ Ignore-this: 412a095457657398d36e256e05e7a684ce4e3714d281c85b48fdbdfa21397f8d0aba39f51f7d57e0
+] 
+
+[log + fmt issue
+·𐑑𐑴𐑕𐑑𐑩𐑤 <toastal@posteo.net>**20261104092932
+ Ignore-this: 4cd6c60e7505ab070d3301e3f03eb555d30c5247cdd811fbe39d458cabe6b0f27fee2d8ae61eba43
+] 
+
+[nixtamal upgrade
+·𐑑𐑴𐑕𐑑𐑩𐑤 <toastal@posteo.net>**20261104071625
+ Ignore-this: de8d6799643473551eaff0131ae4b9854e90dd61f0b5746cad40572577bce2e0120f0cd0699f2f1a
+] 
+
+[fixup lock loader newlines
+·𐑑𐑴𐑕𐑑𐑩𐑤 <toastal@posteo.net>**20261104071323
+ Ignore-this: ee9d4fc097632dfd7a7bfcef028dcd74570c7e469eec3039e25369e06ad5007336868b87aaffefdc
+] 
+
+[allow skipping upgrade just to tweak
+·𐑑𐑴𐑕𐑑𐑩𐑤 <toastal@posteo.net>**20261104063319
+ Ignore-this: d1d65cb570b57fbfec1573f9568f0093f81f05d4b0c01001834425934255af998039e7673dd0be6b
+] 
+
+[tweak it
+·𐑑𐑴𐑕𐑑𐑩𐑤 <toastal@posteo.net>**20261104063308
+ Ignore-this: 4495f9ea77977dfb2d294a88ab8b3d358dcc0eeaf8419bc2bcdfcd3a5fc53e6e97e0ac56a22aebd0
+] 
+
+[normalize jsont naming scheme & be a bit more lax on loading codecs
+·𐑑𐑴𐑕𐑑𐑩𐑤 <toastal@posteo.net>**20261104062649
+ Ignore-this: a5ed89f2af99e29c772a894446ae96e24fef6a916da481de25748cd2bc4e2a65e8c959cbcc068a71
+] 
+
+[fix renaming bug
+·𐑑𐑴𐑕𐑑𐑩𐑤 <toastal@posteo.net>**20261104060935
+ Ignore-this: 47d080f2dd62b1a3386cd2a25e0187f456a9fd5958f0a7f7afc9b2906d017cbb8bea6b31a5de80ea
+] 
+
+[better handle backup files + rollback
+·𐑑𐑴𐑕𐑑𐑩𐑤 <toastal@posteo.net>**20261104060654
+ Ignore-this: 8348a9f76b90a033176deabc7798eba1a9723e15803bc1f88345a408a1eb343fb0760a9d3bf1f3e8
+] 
+
+[extra logs
+·𐑑𐑴𐑕𐑑𐑩𐑤 <toastal@posteo.net>**20261104060625
+ Ignore-this: 33b072d9981980c9747fd66c17fa52a49356e6771a4e22bb7ae60f49db2574fc6c904ade00a4f9c5
+] 
+
+[new JSON keys for lock loader
+·𐑑𐑴𐑕𐑑𐑩𐑤 <toastal@posteo.net>**20261104052532
+ Ignore-this: 4528070932d4c71f24aa4e9c42e39df33c0fb9e73a5fb85cbfdb68185a501bb5f41fc82a47260b78
+] 
+
+[guard against empty inputs ± patches states
+·𐑑𐑴𐑕𐑑𐑩𐑤 <toastal@posteo.net>**20261104050236
+ Ignore-this: a20602dde3dae22bebbe3722522548d62d684aba5d42004aa3059631de61a93199ad2768a72191f7
+] 
+
+[version: 2.4.0 → 3.0.0
+·𐑑𐑴𐑕𐑑𐑩𐑤 <toastal@posteo.net>**20261104043407
+ Ignore-this: 141d6e39221570f14d3726c4ab7442ffd6b3922184437cc22e14f87ca97e7ded4afbcbc1eaf3e73c
+] 
+
+[add --auto-upgrade flag
+·𐑑𐑴𐑕𐑑𐑩𐑤 <toastal@posteo.net>**20261104043034
+ Ignore-this: 526724971e370301da868736e5b468192c887973689f066b8917c391bdc9fd929163464b877f616e
+] 
+
+[remove unneeded space
+·𐑑𐑴𐑕𐑑𐑩𐑤 <toastal@posteo.net>**20261104041253
+ Ignore-this: 52818d4cf01f52d846c96f2e5e546013f1030517451dff20e6b23ea80522002b1bcd4d2c43b9bb11
+] 
+
+[fixup indentation errors
+·𐑑𐑴𐑕𐑑𐑩𐑤 <toastal@posteo.net>**20261104041112
+ Ignore-this: 4e13778892bdef4e09fbc3171fe6f816ada35a1896c9f95769bcf14fe9d9c5c20819e01d011ab632
+] 
+
+[make lockfile upgrade API look more like the new manifest one
+·𐑑𐑴𐑕𐑑𐑩𐑤 <toastal@posteo.net>**20261104040836
+ Ignore-this: 5431cec71e24c48485edf3c066fcfc76bd824b2381b14a00734866d2350e02078b7d8b565b959e4c
+] 
+
+[log a warning about the manifest 2.0.0 breaking change
+·𐑑𐑴𐑕𐑑𐑩𐑤 <toastal@posteo.net>**20261104040343
+ Ignore-this: 5314d5f05052e80605511b2d18038248353ae5cdcd0dd1db87e8bdbd89071a4013cc684bc2744e0e
+] 
+
+[nixtamal refresh
+·𐑑𐑴𐑕𐑑𐑩𐑤 <toastal@posteo.net>**20261104033438
+ Ignore-this: 4029486e1b152d1270587b50cbaf637646a33eb77c3a0a44f12783c5362cacea8ccadd9d7dac58ce
+] 
+
+[Update manifest docs
+·𐑑𐑴𐑕𐑑𐑩𐑤 <toastal@posteo.net>**20261103081755
+ Ignore-this: d393265cdc5b17b928f3b09083580785e29c2e612e1fc1e3638e38eeeacaffab01e612ce860ca4ed
+] 
+
+[manifest updates + fixes
+·𐑑𐑴𐑕𐑑𐑩𐑤 <toastal@posteo.net>**20261103081743
+ Ignore-this: cf2d17081dcc84aef6361d67edf9f8b79f0937fd3d0497b47b9c39743efc4e4d532cdec28b14a5a3
+] 
+
+[clean up tests
+·𐑑𐑴𐑕𐑑𐑩𐑤 <toastal@posteo.net>**20261103070024
+ Ignore-this: a35bfbff481fca527c90063863d82371b1481ff511d26c4ef12ca99dae5987b764add955a49f7f52
+] 
+
+[phantom type for templates + related reorganization
+·𐑑𐑴𐑕𐑑𐑩𐑤 <toastal@posteo.net>**20261103065017
+ Ignore-this: fc78f09aa39fe822c0b0adf238157e27d8c053c2a77095a4b8c27ab29fb21a2abf9ff22761d025f6
+] 
+
+[nixtamal refresh
+·𐑑𐑴𐑕𐑑𐑩𐑤 <toastal@posteo.net>**20261103054649
+ Ignore-this: f2daa9b4c80720972082ea2e82721b6193d6d9a2e069ed81106037eb11513a9dc38ddcc888134f0e
+] 
+
+[handle the attribute templating
+·𐑑𐑴𐑕𐑑𐑩𐑤 <toastal@posteo.net>**20261102185259
+ Ignore-this: cf9640ed7e172a3c5db31f1c18e3e3072dd1c1480d02db98fc3669007cd909785bf80fc7b5ec0df4
+ 
+ store_name is now a templatable + booleans can be accessed
+] 
+
+[remove eager model + templated fresh-cmd
+·𐑑𐑴𐑕𐑑𐑩𐑤 <toastal@posteo.net>**20261102094757
+ Ignore-this: ad0b924591c17ec81fcff675cb3fed7b835d1808b734c6611e92d6d5b82f67029de6394359594a0a
+] 
+
+[change many types from UTF8.t to Template.t
+·𐑑𐑴𐑕𐑑𐑩𐑤 <toastal@posteo.net>**20261101170524
+ Ignore-this: 75305ef3031fd30277f49c0e5cb65f18b373a7ab046d34038992192611f8562091d1937c5663df42
+] 
+
+[Templates Stettler + settle
+·𐑑𐑴𐑕𐑑𐑩𐑤 <toastal@posteo.net>**20261101141415
+ Ignore-this: b7e7edf2dab9daeb7740742e4984b2504bf8bc0bff8ddc5640d5730d906e9a124e8d775a8e2364f0
+] 
+
+[prefetch: get_latest → prefetch
+·𐑑𐑴𐑕𐑑𐑩𐑤 <toastal@posteo.net>**20261101085939
+ Ignore-this: a890fc6ff826eabcea11223c1f689d82ebac85142905f17adfb3baf0ae9c1e17fb03c23f29ffc293
+] 
+
+[remove letest_*
+·𐑑𐑴𐑕𐑑𐑩𐑤 <toastal@posteo.net>**20261101085735
+ Ignore-this: aaf4435dd6e084220b39ece5711ac55880cbc6809a59eba920fa4f717e895424900be9c0b3a4e5c3
+ 
+ phrasing isn’t helping us
+] 
+
+[schema: 1.5.0 → 2.0.0
+·𐑑𐑴𐑕𐑑𐑩𐑤 <toastal@posteo.net>**20261101082024
+ Ignore-this: cac31ec57f7494e6903532e230c1e1dacbeb0c29354459e538d763c704afbdaf99bd2361ca63e822
+] 
+
+[nixtamal refresh
+·𐑑𐑴𐑕𐑑𐑩𐑤 <toastal@posteo.net>**20261101044411
+ Ignore-this: a935b77071c6ef6fb5b03f91991f29c06e4e7cbc5f45a660c1e3be4abedc85bf4310477bade03248
+] 
+
+[add fix to util
+·𐑑𐑴𐑕𐑑𐑩𐑤 <toastal@posteo.net>**20261031105624
+ Ignore-this: d6fe534fb6419277c0123102f978e9b3756dc5f635af7569bd74201dbd2afe888ea6b02c7847aad2
+] 
+
 [TAG 2.4.0
 ·𐑑𐑴𐑕𐑑𐑩𐑤 <toastal@posteo.net>**20261030091637
  Ignore-this: e26cf1b660fccf05df10abef6b9bd5689a5464cd1a5606fd7ae80227d34641473a0f5b0f57e2fe1d
