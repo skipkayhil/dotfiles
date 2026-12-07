@@ -4,8 +4,9 @@
 #
 # Commands
 #   home build              build nix/home without applying it (prints store path)
-#   home switch             build nix/home and apply it to the profile
-#   home update [input...]  refresh pins (all, or named inputs), then switch
+#   home diff               build and compare against current profile
+#   home switch             build nix/home, show diff, and apply it
+#   home update [input...]  refresh pins, then build and show changes
 #   home fmt                format nix/ with nixfmt (except nix/tamal)
 #   home rollback           roll the profile back a generation
 #   home gens               list profile generations
@@ -22,17 +23,28 @@ tools() {
   nix-build "$DOTFILES/nix/home" --no-out-link -A tools
 }
 
+diff() {
+  nix --extra-experimental-features nix-command store diff-closures \
+    "$(readlink -f "$profile")" "$1"
+}
+
 case "${1:-}" in
   build)
     build
     ;;
+  diff)
+    diff "$(build)"
+    ;;
   switch)
-    nix-env -p "$profile" --set "$(build)"
+    new="$(build)"
+    diff "$new"
+    nix-env -p "$profile" --set "$new"
     ;;
   update)
     shift
     (cd "$DOTFILES" && "$(tools)/bin/nixtamal" refresh "$@")
-    exec "$0" switch
+    echo
+    exec "$0" diff
     ;;
   fmt)
     (cd "$DOTFILES" && find nix -path nix/tamal -prune -o -name '*.nix' -exec "$(tools)/bin/nixfmt" {} +)
