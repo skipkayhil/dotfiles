@@ -37,11 +37,33 @@ require("lazy").setup({
     },
   },
   {
+    "nvim-mini/mini.pick",
+    opts = {
+      options = {
+        content_from_bottom = true
+      },
+    },
+    keys = {
+      {
+        "<C-p>",
+        function()
+          require("mini.pick").builtin.cli({
+            command = {
+              "fd",
+              "--type", "file",
+              "--follow",
+              "--hidden",
+              "--exclude", ".git",
+            },
+          })
+        end,
+        desc = "Fuzzy find files",
+      },
+    },
+  },
+  {
     dir = vim.fn.expand("$DOTFILES/opt/fzf"),
     cmd = "Coauthor",
-    keys = {
-      { "<C-p>", "<cmd>FZF<cr>", desc = "fzf" },
-    },
     config = function()
       vim.api.nvim_create_user_command(
         "Coauthor",
