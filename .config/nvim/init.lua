@@ -38,6 +38,7 @@ require("lazy").setup({
   },
   {
     "nvim-mini/mini.pick",
+    cmd = "Coauthor",
     opts = {
       options = {
         content_from_bottom = true
@@ -60,30 +61,45 @@ require("lazy").setup({
         desc = "Fuzzy find files",
       },
     },
-  },
-  {
-    dir = vim.fn.expand("$DOTFILES/opt/fzf"),
-    cmd = "Coauthor",
-    config = function()
-      vim.api.nvim_create_user_command(
-        "Coauthor",
-        function()
-          local buf = vim.api.nvim_get_current_buf()
+    config = function(_, opts)
+      local pick = require("mini.pick")
+      pick.setup(opts)
 
-          local coauthorline = function(author)
-            local row, col = unpack(vim.api.nvim_win_get_cursor(0))
+      vim.api.nvim_create_user_command("Coauthor", function()
+        pick.builtin.cli({
+          command = {
+            "git",
+            "shortlog",
+            "-sne",
+            "--all",
+          },
+          postprocess = function(lines)
+            return vim.tbl_map(function(line)
+              return (line:gsub("^%s*%d+%s+", ""))
+            end, lines)
+          end,
+        }, {
+          source = {
+            name = "Coauthor",
+            choose = function(author)
+              local target = pick.get_picker_state().windows.target
+              local buf = vim.api.nvim_win_get_buf(target)
+              local row = vim.api.nvim_win_get_cursor(target)[1]
 
-            vim.api.nvim_buf_set_lines(buf, row - 1, row - 1, true, { "Co-authored-by:" .. author })
-          end
-
-          vim.call("fzf#run", {
-            source = "git shortlog -sne --all | awk '{$1=\"\"}1'",
-            sink = coauthorline,
-          })
-        end,
-        {bang=false}
-      )
-    end
+              vim.api.nvim_buf_set_lines(
+                buf,
+                row - 1,
+                row - 1,
+                true,
+                { "Co-authored-by: " .. author }
+              )
+            end,
+          },
+        })
+      end, {
+      desc = "Insert Co-authored-by trailer",
+    })
+  end,
   },
   {
     "nvim-treesitter/nvim-treesitter",
