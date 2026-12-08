@@ -170,6 +170,9 @@ vim.opt.mouse = "a"
 vim.opt.number = true
 vim.opt.relativenumber = true
 
+vim.opt.ignorecase = true
+vim.opt.smartcase = true
+
 -- Trigger async updates faster
 vim.opt.updatetime = 100
 
