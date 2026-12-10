@@ -1,13 +1,13 @@
 { crane, fetchFromGitHub }:
 
 let
-  rev = "cad58166770fb60e22bfaa1bef55a79f052ddd59";
+  rev = "4561255bdef27b9877481cee76a7fbd302810260";
 
   sdevSource = fetchFromGitHub {
     owner = "skipkayhil";
     repo = "sdev";
     rev = rev;
-    hash = "sha256-25flhVg30EAv2BYx9ltXpGwoIa4yLwXq3YtOWIkrc1c=";
+    hash = "sha256-oTGibX8Dv2C1/5d3fnQVXlFEZ9Uz9hnufWn0nZ8PP9M=";
   };
 
   commonArgs = {
