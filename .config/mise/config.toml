@@ -1,5 +1,4 @@
 [tools]
-node = "lts"
 ruby = "latest"
 
 [settings]
