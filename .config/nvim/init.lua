@@ -153,6 +153,46 @@ require("lazy").setup({
   },
 })
 
+vim.api.nvim_create_user_command("GBrowse", function(opts)
+  local path = vim.api.nvim_buf_get_name(0)
+
+  if path == "" then
+    vim.notify("No file associated with buffer", vim.log.levels.ERROR)
+    return
+  end
+
+  local args = { "sdev", "browse", path }
+
+  if opts.range > 0 then
+    vim.list_extend(args, {
+      "--lines",
+      string.format("%d:%d", opts.line1, opts.line2),
+    })
+  end
+
+  vim.system(args, { text = true }, function(result)
+    vim.schedule(function()
+      if result.code ~= 0 then
+        vim.notify(result.stderr, vim.log.levels.ERROR)
+        return
+      end
+
+      local url = vim.trim(result.stdout)
+      vim.api.nvim_echo({ { url } }, true, {})
+
+      if opts.bang then
+        vim.fn.setreg("+", url)
+      else
+        vim.ui.open(url)
+      end
+    end)
+  end)
+end, {
+  range = true,
+  bang = true,
+  desc = "Browse current file or line range",
+})
+
 vim.filetype.add({
   extension = {
     ejson = 'json'
