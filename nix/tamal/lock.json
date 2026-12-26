@@ -1,6 +1,6 @@
-{"v":"2.0.0"
+{"v":"2.0.1"
 ,"i":{
-"nixpkgs":{"sn":"nixpkgs-src","kd":[1,{"ft":0,"ur":"https://github.com/NixOS/nixpkgs/archive/c555305170f8bdcc9d420912c04cdf3d6d61d08c.tar.gz","ms":[],"ex":null}],"ha":{"al":0,"vl":"sha256-P2MPChVGraSc3Lt8RCUpTwu07reSinLxqmVV/rzq2io="},"fv":"c555305170f8bdcc9d420912c04cdf3d6d61d08c","ps":[]}
+"nixpkgs":{"sn":"nixpkgs-src","kd":[1,{"ft":0,"ur":"https://github.com/NixOS/nixpkgs/archive/cdaea047fcab9e534ffff5011e32872ec500665d.tar.gz","ms":[],"ex":null}],"ha":{"al":0,"vl":"sha256-2rvXFYkA23euPm2t5DRYd3QPDFRqZ29gRciOCJCUpuU="},"fv":"cdaea047fcab9e534ffff5011e32872ec500665d","ps":[]}
 ,"nixtamal":{"sn":"nixtamal-src","kd":[3,{"rp":"https://darcs.toastal.in.th/nixtamal/stable","ms":["https://smeder.ee/~toastal/nixtamal.darcs"],"dt":"2026-11-30T06:55:14Z","rf":[0,[0,"./darcs_context/nixtamal.txt"]],"wh":"f0069f4b85c7ca16a2736a91211e0266f8cb5c15"}],"ha":{"al":0,"vl":"sha256-Kho8zJpWC3ibaX8cbIxnKGWulMEMbBMjmd5qnR2epRQ="},"fv":"f0069f4b85c7ca16a2736a91211e0266f8cb5c15","ps":[]}
 }
 ,"p":{}

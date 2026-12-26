@@ -27,7 +27,7 @@ OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 }:
 
 let lock = builtins.fromJSON (builtins.readFile ./lock.json); in
-assert (lock.v == "2.0.0");
+assert (lock.v == "2.0.1");
 let
 	isNonemptyString = x: builtins.isString x && x != "";
 
