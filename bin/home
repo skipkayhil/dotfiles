@@ -19,8 +19,8 @@ build() {
   nix-build "$DOTFILES/nix/home" --no-out-link
 }
 
-tools() {
-  nix-build "$DOTFILES/nix/home" --no-out-link -A tools
+tool() {
+  nix-build "$DOTFILES/nix/pkgs" --no-out-link -A "nixpkgs.$1"
 }
 
 diff() {
@@ -42,12 +42,14 @@ case "${1:-}" in
     ;;
   update)
     shift
-    (cd "$DOTFILES" && "$(tools)/bin/nixtamal" refresh "$@")
+    nixtamal="$(tool nixtamal.bin)/bin/nixtamal"
+    (cd "$DOTFILES" && "$nixtamal" refresh "$@")
     echo
     exec "$0" diff
     ;;
   fmt)
-    (cd "$DOTFILES" && find nix -path nix/tamal -prune -o -name '*.nix' -exec "$(tools)/bin/nixfmt" {} +)
+    nixfmt="$(tool nixfmt)/bin/nixfmt"
+    (cd "$DOTFILES" && find nix -path nix/tamal -prune -o -name '*.nix' -exec "$nixfmt" {} +)
     ;;
   rollback)
     nix-env -p "$profile" --rollback
