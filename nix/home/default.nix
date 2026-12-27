@@ -3,28 +3,21 @@
 }:
 
 let
-  inputs = import ../tamal { inherit system; };
-  pkgs = import inputs.nixpkgs {
-    inherit system;
-    config = { };
-    overlays = [
-      (import ../pkgs/overlay.nix)
-    ];
-  };
+  pkgs = import ../pkgs { inherit system; };
 in
-pkgs.buildEnv {
+pkgs.nixpkgs.buildEnv {
   name = "home";
-  paths = with pkgs; [
-    fd
-    ripgrep
+  paths = [
+    pkgs.nixpkgs.fd
+    pkgs.nixpkgs.ripgrep
 
-    sdev
+    pkgs.dotfiles.sdev
   ];
 
   # tools for bin/home
-  passthru.tools = pkgs.buildEnv {
+  passthru.tools = pkgs.nixpkgs.buildEnv {
     name = "home-tools";
-    paths = with pkgs; [
+    paths = with pkgs.nixpkgs; [
       nixfmt
       nixtamal
     ];
