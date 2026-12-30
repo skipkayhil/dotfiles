@@ -1,4 +1,8 @@
-{ crane, src, rev }:
+{
+  crane,
+  src,
+  rev,
+}:
 
 let
   commonArgs = {

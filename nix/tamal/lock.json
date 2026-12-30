@@ -1,9 +1,9 @@
 {"v":"2.0.1"
 ,"i":{
-"nixpkgs":{"sn":"nixpkgs-src","kd":[1,{"ft":1,"ur":"https://github.com/NixOS/nixpkgs/archive/cdaea047fcab9e534ffff5011e32872ec500665d.tar.gz","ms":[],"ex":null}],"ha":{"al":0,"vl":"sha256-2rvXFYkA23euPm2t5DRYd3QPDFRqZ29gRciOCJCUpuU="},"fv":"cdaea047fcab9e534ffff5011e32872ec500665d","ps":[]}
-,"crane":{"sn":"crane-src","kd":[1,{"ft":1,"ur":"https://github.com/ipetkov/crane/archive/v0.24.0.tar.gz","ms":[],"ex":null}],"ha":{"al":0,"vl":"sha256-lWhBbBvC05/xwivKBBiM2YNizpmgqCgyOIzomvRuwxs="},"fv":"v0.24.0","ps":[]}
+"nixpkgs":{"sn":"nixpkgs-src","kd":[1,{"ft":1,"ur":"https://github.com/NixOS/nixpkgs/archive/0a961f2ba865a8881a7689536f72d7a37a9b0c9b.tar.gz","ms":[],"ex":null}],"ha":{"al":0,"vl":"sha256-cFFBlN1oB3vUYCTO5xXnLITRXejvLt/Nu7qx63hJFRs="},"fv":"0a961f2ba865a8881a7689536f72d7a37a9b0c9b","ps":[]}
+,"crane":{"sn":"crane-src","kd":[1,{"ft":1,"ur":"https://github.com/ipetkov/crane/archive/v0.25.0.tar.gz","ms":[],"ex":null}],"ha":{"al":0,"vl":"sha256-r7jU7z5o2wDXeO22PmBfFRp/z1HHUij20sVSKat+RNI="},"fv":"v0.25.0","ps":[]}
 ,"nixtamal":{"sn":"nixtamal-src","kd":[3,{"rp":"https://darcs.toastal.in.th/nixtamal/stable","ms":["https://smeder.ee/~toastal/nixtamal.darcs"],"dt":"2026-11-30T06:55:14Z","rf":[0,[0,"./darcs_context/nixtamal.txt"]],"wh":"f0069f4b85c7ca16a2736a91211e0266f8cb5c15"}],"ha":{"al":0,"vl":"sha256-Kho8zJpWC3ibaX8cbIxnKGWulMEMbBMjmd5qnR2epRQ="},"fv":"f0069f4b85c7ca16a2736a91211e0266f8cb5c15","ps":[]}
-,"sdev":{"sn":"sdev-src","kd":[1,{"ft":1,"ur":"https://github.com/skipkayhil/sdev/archive/0eef0ef6d3cc09703ea8c388c0731309988ced9f.tar.gz","ms":[],"ex":null}],"ha":{"al":0,"vl":"sha256-P6DNNEUxAMWlfu+212GdW4Jefo1xYX2LKG6MiScuzYE="},"fv":"0eef0ef6d3cc09703ea8c388c0731309988ced9f","ps":[]}
+,"sdev":{"sn":"sdev-src","kd":[1,{"ft":1,"ur":"https://github.com/skipkayhil/sdev/archive/be52dc8e8fda040500d3f4b19bb5527c30cb7819.tar.gz","ms":[],"ex":null}],"ha":{"al":0,"vl":"sha256-vxba3vb5s/sgl+axH+GHx0fn3LEhP3V7/ekjj3ZPxTM="},"fv":"be52dc8e8fda040500d3f4b19bb5527c30cb7819","ps":[]}
 }
 ,"p":{}
 }
